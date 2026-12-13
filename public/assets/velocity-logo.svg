@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 48" role="img" aria-labelledby="title desc">
+  <title id="title">VELOCITY</title>
+  <desc id="desc">VELOCITY concept wordmark with a forward-cut red V emblem</desc>
+  <path d="M2 5h8l11 27L32 5h8L24 43h-6L2 5Z" fill="#D71932"/>
+  <path d="M8 5h5l8 19-5 1L8 5Z" fill="#F4F4F2" opacity=".92"/>
+  <text x="52" y="34" fill="#F4F4F2" font-family="DM Sans, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="5.5">VELOCITY</text>
+  <path d="M52 43h82" stroke="#D71932" stroke-width="1" opacity=".9"/>
+</svg>
