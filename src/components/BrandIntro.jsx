@@ -12,7 +12,7 @@ export default function BrandIntro() {
           <a className="text-link" href="#design">Move through the design <span aria-hidden="true">↘</span></a>
         </div>
         <div className="brand-intro__image-wrap">
-          <img className="brand-intro__image" src={MEDIA.sideProfile} alt="Side profile of the VELOCITY concept hypercar, its black body defined by red studio light" loading="lazy" />
+          <img className="brand-intro__image story-image" src={MEDIA.sideProfile} alt="Side profile of the VELOCITY concept hypercar, its black body defined by red studio light" loading="lazy" />
           <span className="image-caption">VELOCITY / FORM STUDY 001</span>
         </div>
       </div>

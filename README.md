@@ -32,10 +32,11 @@ All ten concept visuals are bundled as optimized WebP files in `public/assets/im
 
 ## Motion and accessibility
 
-- Lenis smooth wheel scrolling is synchronized to GSAP's ticker and ScrollTrigger.
-- SplitText headline reveals, clipped image masks, selected scrubbed pins, subtle parallax, staggered copy, and concept-metric counters provide the scroll-story layer.
-- Pinned scenes are restricted to desktop widths above 900px. Mobile/tablet retains native, touch-friendly scrolling with simpler entrances.
-- When `prefers-reduced-motion: reduce` is enabled, smooth inertia, SplitText, counters, parallax, and pinning are disabled; the page remains fully readable with its static content.
+- Lenis is enabled for desktop wheel scrolling only and synchronized to GSAP's ticker and ScrollTrigger; tablet and mobile retain native touch scrolling.
+- The exterior section tells a four-chapter design story. Its image stage stays sticky beside the chapters on desktop and returns to normal document flow on tablet and mobile.
+- The engineering image crossfades from the assembled car to the illustrative exploded architecture as the section scrolls; its red progress line follows the same transition without pinning the page.
+- Shared clipped reveals and restrained 2.5D parallax add depth to the existing vehicle imagery; SplitText headings, staggered copy, and concept-metric counters complete the scroll-led motion.
+- Action buttons use rounded corners, visible keyboard focus, and clear hover/press feedback. When `prefers-reduced-motion: reduce` is enabled, the engineering scene shows its static exploded view; smooth inertia, SplitText, counters, other animated image treatments, and parallax are disabled.
 - Keyboard focus, a skip link, section navigation, and readable static metric labels are retained.
 
 ## Concept-brand setup before production

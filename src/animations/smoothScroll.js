@@ -5,27 +5,47 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export function initSmoothScroll() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return () => {};
+  const desktop = window.matchMedia('(min-width: 901px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lenis = null;
+  let frame = null;
+  let update = null;
 
-  const lenis = new Lenis({
-    autoRaf: false,
-    anchors: true,
-    lerp: 0.085,
-    smoothWheel: true,
-    wheelMultiplier: 0.85,
-    syncTouch: false,
-  });
+  const stop = () => {
+    if (!lenis) return;
+    lenis.off('scroll', update);
+    gsap.ticker.remove(frame);
+    lenis.destroy();
+    lenis = null;
+    frame = null;
+    update = null;
+  };
 
-  const onScroll = () => ScrollTrigger.update();
-  const onFrame = (time) => lenis.raf(time * 1000);
-  lenis.on('scroll', onScroll);
-  gsap.ticker.add(onFrame);
-  gsap.ticker.lagSmoothing(1000, 16);
+  const sync = () => {
+    stop();
+    if (!desktop.matches || reducedMotion.matches) return;
+
+    lenis = new Lenis({
+      autoRaf: false,
+      anchors: true,
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      syncTouch: false,
+    });
+    update = () => ScrollTrigger.update();
+    frame = (time) => lenis?.raf(time * 1000);
+    lenis.on('scroll', update);
+    gsap.ticker.add(frame);
+  };
+
+  sync();
+  desktop.addEventListener('change', sync);
+  reducedMotion.addEventListener('change', sync);
 
   return () => {
-    lenis.off('scroll', onScroll);
-    gsap.ticker.remove(onFrame);
-    lenis.destroy();
+    desktop.removeEventListener('change', sync);
+    reducedMotion.removeEventListener('change', sync);
+    stop();
   };
 }

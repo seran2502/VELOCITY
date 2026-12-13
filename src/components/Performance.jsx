@@ -10,7 +10,7 @@ const metrics = [
 export default function Performance() {
   return (
     <section className="performance section" id="performance" aria-labelledby="performance-title">
-      <img className="performance__image" src={MEDIA.track} alt="VELOCITY concept hypercar accelerating across a cinematic night circuit" loading="lazy" />
+      <img className="performance__image story-image" src={MEDIA.track} alt="VELOCITY concept hypercar accelerating across a cinematic night circuit" loading="lazy" />
       <div className="performance__scrim" aria-hidden="true" />
       <div className="performance__content section__inner">
         <p className="eyebrow"><span className="section-number">05</span> Performance</p>

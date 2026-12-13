@@ -25,7 +25,7 @@ export default function App() {
     const update = () => {
       const available = document.documentElement.scrollHeight - window.innerHeight;
       const progress = available > 0 ? (window.scrollY / available) * 100 : 0;
-      rail.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+      rail.style.transform = `scaleX(${Math.min(100, Math.max(0, progress)) / 100})`;
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
