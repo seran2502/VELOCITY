@@ -131,6 +131,28 @@ export function initScrollAnimations() {
         });
       });
 
+      const engineeringScene = document.querySelector('#engineering');
+      const assembledImage = engineeringScene?.querySelector('.engineering__image--assembled');
+      const explodedImage = engineeringScene?.querySelector('.engineering__image--exploded');
+      const engineeringProgress = engineeringScene?.querySelector('[data-engineering-progress]');
+      if (engineeringScene && assembledImage && explodedImage && engineeringProgress) {
+        gsap.set(assembledImage, { autoAlpha: 1, scale: 1 });
+        gsap.set(explodedImage, { autoAlpha: 0, scale: 1.035, y: mobileMode ? 12 : 22, transformOrigin: '50% 50%' });
+        gsap.set(engineeringProgress, { scaleX: 0, transformOrigin: 'left center' });
+
+        const transition = gsap.timeline({
+          scrollTrigger: {
+            trigger: engineeringScene,
+            start: 'top 78%',
+            end: 'bottom 28%',
+            scrub: mobileMode ? 0.24 : 0.5,
+          },
+        });
+        transition.to(assembledImage, { autoAlpha: 0.08, scale: 0.99, duration: 1, ease: 'none' }, 0)
+          .to(explodedImage, { autoAlpha: 1, scale: 1, y: 0, duration: 1, ease: 'none' }, 0)
+          .to(engineeringProgress, { scaleX: 1, duration: 1, ease: 'none' }, 0);
+      }
+
       const exteriorStage = document.querySelector('[data-exterior-stage]');
       const exteriorCurrent = exteriorStage?.querySelector('[data-exterior-current]');
       const exteriorLabel = exteriorStage?.querySelector('[data-exterior-active-label]');
