@@ -3,7 +3,7 @@ import { MEDIA } from '../assets/media.js';
 export default function Hero() {
   return (
     <section className="hero section" id="hero" aria-labelledby="hero-title">
-      <img className="hero__image" src={MEDIA.hero} alt="Front view of the matte-black VELOCITY concept hypercar in a dark studio" fetchPriority="high" />
+      <img className="hero__image story-image" src={MEDIA.hero} alt="Front view of the matte-black VELOCITY concept hypercar in a dark studio" fetchPriority="high" />
       <div className="hero__scrim" aria-hidden="true" />
       <div className="hero__content">
         <div className="hero__copy">

@@ -13,7 +13,7 @@ function mailLink(subject) {
 export default function FinalCTA() {
   return (
     <section className="final-cta section" id="contact" aria-labelledby="contact-title">
-      <img className="final-cta__image" src={MEDIA.rear} alt="Rear of the matte-black VELOCITY concept car receding into darkness, defined by red LED lights" loading="lazy" />
+      <img className="final-cta__image story-image" src={MEDIA.rear} alt="Rear of the matte-black VELOCITY concept car receding into darkness, defined by red LED lights" loading="lazy" />
       <div className="final-cta__scrim" aria-hidden="true" />
       <div className="final-cta__content section__inner">
         <p className="eyebrow"><span className="section-number">09</span> Your invitation</p>

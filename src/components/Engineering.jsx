@@ -12,7 +12,7 @@ export default function Engineering() {
     <section className="engineering section" id="engineering" aria-labelledby="engineering-title">
       <div className="section__inner engineering__grid">
         <figure className="engineering__visual">
-          <img src={MEDIA.engineering} alt="Exploded engineering visualization of a concept electric hypercar chassis, battery, drive units, and body panels" loading="lazy" />
+          <img className="story-image" src={MEDIA.engineering} alt="Exploded engineering visualization of a concept electric hypercar chassis, battery, drive units, and body panels" loading="lazy" />
           <figcaption className="engineering__caption">Concept architecture / illustrative visualization</figcaption>
         </figure>
         <div className="engineering__copy">

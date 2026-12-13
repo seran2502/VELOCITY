@@ -3,7 +3,7 @@ import { MEDIA } from '../assets/media.js';
 export default function VehicleReveal() {
   return (
     <section className="vehicle-reveal section" id="vehicle-reveal" aria-labelledby="reveal-title">
-      <img className="vehicle-reveal__image" src={MEDIA.reveal} alt="Full three-quarter view of the VELOCITY concept hypercar in a dark studio" loading="lazy" />
+      <img className="vehicle-reveal__image story-image" src={MEDIA.reveal} alt="Full three-quarter view of the VELOCITY concept hypercar in a dark studio" loading="lazy" />
       <div className="vehicle-reveal__scrim" aria-hidden="true" />
       <div className="vehicle-reveal__content section__inner">
         <p className="eyebrow"><span className="section-number">08</span> Full vehicle reveal</p>

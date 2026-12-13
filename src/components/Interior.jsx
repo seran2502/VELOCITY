@@ -20,7 +20,7 @@ export default function Interior() {
           <p className="body-copy interior__intro">Precision meets comfort. Every surface, every interface, every interaction is designed around the driver.</p>
         </div>
         <figure className="interior__image">
-          <img key={active.id} src={active.src} alt={active.alt} loading="lazy" />
+          <img className="story-image" src={active.src} alt={active.alt} loading="lazy" />
           <figcaption className="interior__image-label">{active.label} / VELOCITY concept</figcaption>
         </figure>
         <div className="interior__caption">

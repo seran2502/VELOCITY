@@ -12,7 +12,7 @@ export default function Technology() {
     <section className="technology section" id="technology" aria-labelledby="technology-title">
       <div className="section__inner technology__grid">
         <figure className="technology__visual">
-          <img src={MEDIA.technology} alt="Minimalist VELOCITY concept cockpit with subtle red ambient lighting" loading="lazy" />
+          <img className="story-image" src={MEDIA.technology} alt="Minimalist VELOCITY concept cockpit with subtle red ambient lighting" loading="lazy" />
           <figcaption className="technology__caption">Designed around the driver</figcaption>
         </figure>
         <div className="technology__copy">
