@@ -1,6 +1,6 @@
 # VELOCITY — Electric Hypercar Concept
 
-A complete, responsive, single-page concept site for VELOCITY, a fictional luxury electric hypercar brand. The experience uses a black-and-red editorial visual system, generated concept-vehicle imagery, section-based storytelling, and a reduced-motion-aware GSAP/Lenis animation system.
+A responsive, single-page campaign site for VELOCITY, a fictional luxury electric hypercar concept. Its scroll-led narrative follows one persistent vehicle-image stage through design, engineering, performance, technology, interior, and a full-car reveal. The approved palette moves from warm umber to deep green, with ivory, mint, lime, and burnt-orange accents.
 
 ## Run locally
 
@@ -28,28 +28,29 @@ The production output is `dist/`.
 3. Set the install command to `pnpm install --frozen-lockfile`, build command to `pnpm build`, and output directory to `dist`.
 4. Deploy. `vercel.json` includes SPA fallback routing. No server, database, paid API key, or environment variable is required.
 
-All ten concept visuals are bundled as optimized WebP files in `public/assets/images/`; they do not depend on Manus storage at runtime and will be included in Vercel deployments.
+All ten concept visuals are bundled as optimized WebP files in `public/assets/images/`; the runtime does not depend on Manus-hosted storage.
 
-## Motion and accessibility
+## Story, motion, and accessibility
 
-- Lenis is enabled for desktop wheel scrolling only and synchronized to GSAP's ticker and ScrollTrigger; tablet and mobile retain native touch scrolling.
-- The exterior section tells a four-chapter design story. Its image stage stays sticky beside the chapters on desktop and returns to normal document flow on tablet and mobile.
-- The engineering image crossfades from the assembled car to the illustrative exploded architecture as the section scrolls; its red progress line follows the same transition without pinning the page.
-- Shared clipped reveals and restrained 2.5D parallax add depth to the existing vehicle imagery; SplitText headings, staggered copy, and concept-metric counters complete the scroll-led motion.
-- Action buttons use rounded corners, visible keyboard focus, and clear hover/press feedback. When `prefers-reduced-motion: reduce` is enabled, the engineering scene shows its static exploded view; smooth inertia, SplitText, counters, other animated image treatments, and parallax are disabled.
-- Keyboard focus, a skip link, section navigation, and readable static metric labels are retained.
+- The page retains its hero, section anchor IDs, navigation, contact actions, footer, and legal-information dialog.
+- The hero leads into one persistent image stage with seven story chapters: brand, exterior design, engineering, performance, technology, interior, and full-vehicle reveal. The performance values are revealed one at a time as text within the same visual scene; they do not introduce separate specification images.
+- Scroll-triggered crossfades and short perspective, scale, and lateral transforms create a 2.5D impression from the existing still artwork. This is not a real-time 3D vehicle model.
+- During engineering, the shared stage moves from the assembled vehicle to the illustrative exploded-architecture artwork as the chapter scrolls, then reverses on scroll-up.
+- Desktop wheel motion is smoothed through Lenis and synchronized with GSAP/ScrollTrigger; touch devices retain native touch scrolling. The shared stage is sticky while the story is in view and returns to normal flow when reduced motion is requested.
+- Keyboard focus remains visible; the page has a skip link, semantic headings, labeled controls, and 44px-or-larger primary touch targets. `prefers-reduced-motion: reduce` disables JS scroll choreography and Lenis inertia while leaving all copy and chapter information readable with a static opening-stage image.
 
 ## Concept-brand setup before production
 
-This is a fictional concept rather than a production-vehicle launch. All four performance values—0–100 km/h in 1.9 s, 350+ km/h, 1,200 hp, and 800V—are visibly labelled **concept specifications** and must not be presented as verified production performance.
+This is a fictional concept, not a production-vehicle launch. The 0–100 km/h in 1.9 s, 350+ km/h top speed, 1,200 hp, and 800V figures are visibly labelled concept specifications; they are illustrative only and are not verified vehicle performance.
 
-The contact uses `experiences@velocity.example`; social destinations currently point to generic Instagram and YouTube homepages. Replace these with real VELOCITY contact and account links before production. The legal notice is a concept placeholder; use approved privacy and terms copy before collecting customer information. No site publication has been performed.
+The contact address is `experiences@velocity.example`; social destinations currently point to generic Instagram and YouTube homepages. Replace these with real VELOCITY contact and account links before production. The legal notice is a concept placeholder; use approved privacy and terms copy before collecting customer information. Pushing source to GitHub does not itself confirm that a hosting deployment has completed.
 
 ## Project map
 
-- `src/App.jsx` — page assembly, progress rail, animation lifecycle.
-- `src/components/` — navigation and all nine content sections plus footer.
-- `src/animations/` — Lenis setup and GSAP/ScrollTrigger/SplitText choreography.
+- `src/App.jsx` — page assembly, reading-progress rail, animation lifecycle.
+- `src/components/` — navigation, hero, shared story, final CTA, and footer.
+- `src/animations/` — Lenis setup and GSAP/ScrollTrigger choreography.
 - `src/assets/media.js` — local media manifest.
-- `public/assets/images/` — ten original generated concept WebPs and project wordmark.
-- `architecture.md`, `requirements.md`, `brand-spec.md`, `reference-notes.md` — design and product decisions.
+- `public/assets/images/` — generated concept imagery and local wordmark assets.
+- `architecture.md`, `requirements.md`, `brand-spec.md` — current design and product decisions.
+- `reference-scroll-observations.md` — brief source notes for the Mathiverse-inspired pacing reference.

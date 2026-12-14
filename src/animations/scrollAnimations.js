@@ -1,34 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-
-function numberLabel(value, precision = 0) {
-  return Number(value).toLocaleString('en-US', {
-    minimumFractionDigits: precision,
-    maximumFractionDigits: precision,
-  });
-}
-
-function revealHeadline(element, mobile = false) {
-  const split = SplitText.create(element, {
-    type: 'words, chars',
-    wordsClass: 'split-word',
-    charsClass: 'split-char',
-    mask: 'words',
-  });
-  const targets = mobile ? split.words : split.chars;
-  gsap.from(targets, {
-    yPercent: 112,
-    autoAlpha: 0,
-    duration: mobile ? 0.68 : 0.8,
-    stagger: mobile ? 0.05 : 0.014,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: element, start: 'top 84%', once: true },
-  });
-  return split;
-}
+gsap.registerPlugin(ScrollTrigger);
 
 export function initScrollAnimations() {
   const context = gsap.context(() => {
@@ -36,167 +9,179 @@ export function initScrollAnimations() {
 
     media.add({
       reduce: '(prefers-reduced-motion: reduce)',
-      mobile: '(max-width: 900px) and (prefers-reduced-motion: no-preference)',
-      desktop: '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
+      mobile: '(max-width: 1000px) and (prefers-reduced-motion: no-preference)',
+      desktop: '(min-width: 1001px) and (prefers-reduced-motion: no-preference)',
     }, (conditions) => {
-      const { reduce, mobile, desktop } = conditions.conditions;
+      const { reduce, mobile } = conditions.conditions;
       if (reduce) return undefined;
 
-      const mobileMode = Boolean(mobile);
-      const splits = [];
+      const isMobile = Boolean(mobile);
+      const choiceListeners = [];
       const hero = document.querySelector('#hero');
       const heroImage = hero?.querySelector('.hero__image');
-
       if (hero && heroImage) {
-        gsap.set(heroImage, { clipPath: 'inset(100% 0 0 0)', '--story-scale': 1.14 });
         const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        intro.to(heroImage, { clipPath: 'inset(0% 0% 0% 0%)', '--story-scale': 1, duration: 1.55 })
-          .from('.site-nav__brand', { y: -12, autoAlpha: 0, duration: 0.6 }, '-=1.08')
-          .from('.site-nav__links li', { y: -10, autoAlpha: 0, duration: 0.4, stagger: 0.055 }, '-=0.42')
-          .from('.hero__tagline', { y: 14, autoAlpha: 0, duration: 0.5 }, '-=0.58')
-          .from('.hero__title span', { yPercent: 112, autoAlpha: 0, duration: 0.82, stagger: 0.13 }, '-=0.24')
-          .from('.hero__subtitle, .hero .action-row', { y: 15, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, '-=0.28')
-          .from('.hero__bottom', { autoAlpha: 0, duration: 0.45 }, '-=0.08')
-          .to('.hero__scrim', { '--glow-opacity': 0.75, duration: 0.7 }, 0.1);
+        intro.fromTo(heroImage, { scale: 1.08, autoAlpha: 0.68 }, { scale: 1, autoAlpha: 1, duration: 0.9 })
+          .from('.site-nav__brand', { y: -10, autoAlpha: 0, duration: 0.35 }, '-=0.55')
+          .from('.hero__tagline', { y: 12, autoAlpha: 0, duration: 0.32 }, '-=0.35')
+          .from('.hero__title span', { yPercent: 38, autoAlpha: 0, duration: 0.52, stagger: 0.11 }, '-=0.18')
+          .from('.hero__subtitle, .hero .action-row', { y: 10, autoAlpha: 0, duration: 0.32, stagger: 0.07 }, '-=0.16');
 
         gsap.to(heroImage, {
-          '--story-y': mobileMode ? '18px' : '42px',
+          scale: isMobile ? 1.045 : 1.075,
+          yPercent: isMobile ? 2 : 4,
           ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: mobileMode ? 0.3 : 0.65 },
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: isMobile ? 0.18 : 0.28 },
         });
         gsap.to('.hero__copy', {
-          yPercent: -14,
-          autoAlpha: 0.5,
+          yPercent: -8,
+          autoAlpha: 0.58,
           ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 28%', scrub: 0.65 },
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 22%', scrub: 0.25 },
         });
       }
 
-      document.querySelectorAll('.display').forEach((heading) => {
-        if (heading.classList.contains('hero__title')) return;
-        splits.push(revealHeadline(heading, mobileMode));
-      });
+      const stage = document.querySelector('[data-vehicle-stage]');
+      const images = gsap.utils.toArray('[data-story-image]');
+      const chapters = gsap.utils.toArray('[data-story-chapter]');
+      const stageLabel = document.querySelector('[data-stage-label]');
+      const stageCurrent = document.querySelector('[data-stage-current]');
+      const stageProgress = document.querySelector('[data-stage-progress]');
+      const choiceButtons = gsap.utils.toArray('[data-stage-choice]');
 
-      gsap.utils.toArray('.eyebrow, .body-copy, .text-link, .interior__caption, .final-cta__note').forEach((element) => {
-        gsap.from(element, {
-          y: mobileMode ? 14 : 20,
-          autoAlpha: 0,
-          duration: 0.62,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: element, start: 'top 88%', once: true },
-        });
-      });
+      if (stage && images.length && chapters.length) {
+        const initial = images.find((image) => image.dataset.storyImage === stage.dataset.active) || images[0];
+        gsap.set(images, { autoAlpha: 0, scale: 1.045, transformPerspective: 1200, transformOrigin: '50% 50%' });
+        gsap.set(initial, { autoAlpha: 1, scale: 1, x: 0, rotationY: 0 });
 
-      gsap.utils.toArray('.exterior-chapter, .engineering__list li, .technology__list li, .metric, .site-footer__links li').forEach((element) => {
-        gsap.from(element, {
-          y: mobileMode ? 18 : 26,
-          autoAlpha: 0,
-          duration: 0.62,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: element, start: 'top 84%', once: true },
-        });
-      });
+        const setStage = (key, label, alt, index) => {
+          const next = images.find((image) => image.dataset.storyImage === key);
+          if (!next) return;
 
-      // A small, consistent 2.5D drift gives every bundled vehicle image a sense of depth.
-      gsap.utils.toArray('.story-image:not(.hero__image)').forEach((image, index) => {
-        const travel = mobileMode ? 15 : 34;
-        const tilt = mobileMode ? 0.25 : 0.85;
-        const direction = index % 2 ? -1 : 1;
-        gsap.fromTo(image, {
-          '--story-y': `${travel}px`,
-          '--story-scale': mobileMode ? 1.055 : 1.095,
-          '--story-rotate-y': `${direction * tilt}deg`,
-        }, {
-          '--story-y': `${-travel}px`,
-          '--story-scale': mobileMode ? 1.025 : 1.035,
-          '--story-rotate-y': `${-direction * tilt}deg`,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: image.closest('[data-story-scene]') || image.parentElement,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: mobileMode ? 0.25 : 0.55,
-          },
-        });
-      });
+          if (stageLabel && label && stageLabel.textContent !== label) stageLabel.textContent = label;
+          if (stageCurrent && Number.isFinite(index)) {
+            const current = String(index + 1).padStart(2, '0');
+            if (stageCurrent.textContent !== current) stageCurrent.textContent = current;
+          }
+          if (stageProgress && Number.isFinite(index) && stage.dataset.progressIndex !== String(index)) {
+            stage.dataset.progressIndex = String(index);
+            gsap.to(stageProgress, { scaleX: (index + 1) / chapters.length, duration: 0.26, ease: 'power2.out', overwrite: true });
+          }
+          if (alt && stage.getAttribute('aria-label') !== alt) stage.setAttribute('aria-label', alt);
+          choiceButtons.forEach((button) => {
+            const pressed = String(button.dataset.stageChoice === key);
+            if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
+          });
 
-      gsap.utils.toArray('.story-image:not(.hero__image)').forEach((image) => {
-        gsap.fromTo(image, {
-          clipPath: mobileMode ? 'inset(8% 0 8% 0)' : 'inset(0 0 100% 0)',
-        }, {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: mobileMode ? 0.82 : 1.08,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: image, start: 'top 84%', once: true },
-        });
-      });
+          if (stage.dataset.active === key) {
+            if (Number.isFinite(index)) stage.dataset.activeIndex = String(index);
+            return;
+          }
+          const previous = images.find((image) => image.classList.contains('is-active'));
+          const activeIndex = Number(stage.dataset.activeIndex);
+          const direction = Number.isFinite(index) && Number.isFinite(activeIndex) && index < activeIndex ? -1 : 1;
+          stage.dataset.active = key;
+          stage.dataset.activeIndex = String(Number.isFinite(index) ? index : 0);
+          images.forEach((image) => image.classList.toggle('is-active', image === next));
 
-      const engineeringScene = document.querySelector('#engineering');
-      const assembledImage = engineeringScene?.querySelector('.engineering__image--assembled');
-      const explodedImage = engineeringScene?.querySelector('.engineering__image--exploded');
-      const engineeringProgress = engineeringScene?.querySelector('[data-engineering-progress]');
-      if (engineeringScene && assembledImage && explodedImage && engineeringProgress) {
-        gsap.set(assembledImage, { autoAlpha: 1, scale: 1 });
-        gsap.set(explodedImage, { autoAlpha: 0, scale: 1.035, y: mobileMode ? 12 : 22, transformOrigin: '50% 50%' });
-        gsap.set(engineeringProgress, { scaleX: 0, transformOrigin: 'left center' });
-
-        const transition = gsap.timeline({
-          scrollTrigger: {
-            trigger: engineeringScene,
-            start: 'top 78%',
-            end: 'bottom 28%',
-            scrub: mobileMode ? 0.24 : 0.5,
-          },
-        });
-        transition.to(assembledImage, { autoAlpha: 0.08, scale: 0.99, duration: 1, ease: 'none' }, 0)
-          .to(explodedImage, { autoAlpha: 1, scale: 1, y: 0, duration: 1, ease: 'none' }, 0)
-          .to(engineeringProgress, { scaleX: 1, duration: 1, ease: 'none' }, 0);
-      }
-
-      const exteriorStage = document.querySelector('[data-exterior-stage]');
-      const exteriorCurrent = exteriorStage?.querySelector('[data-exterior-current]');
-      const exteriorLabel = exteriorStage?.querySelector('[data-exterior-active-label]');
-      const exteriorProgress = exteriorStage?.querySelector('[data-exterior-progress]');
-      gsap.utils.toArray('[data-exterior-chapter]').forEach((chapter, index) => {
-        const activate = () => {
-          if (exteriorStage) exteriorStage.dataset.active = String(index + 1);
-          if (exteriorCurrent) exteriorCurrent.textContent = `0${index + 1}`;
-          if (exteriorLabel) exteriorLabel.textContent = chapter.dataset.storyLabel;
-          if (exteriorProgress) exteriorProgress.style.transform = `scaleX(${(index + 1) / 4})`;
+          if (previous && previous !== next) {
+            gsap.to(previous, {
+              autoAlpha: 0,
+              scale: 0.985,
+              x: isMobile ? 0 : direction * 12,
+              rotationY: isMobile ? 0 : direction * 1.4,
+              duration: isMobile ? 0.2 : 0.24,
+              ease: 'power2.inOut',
+              overwrite: true,
+            });
+          }
+          gsap.fromTo(next, {
+            autoAlpha: 0,
+            scale: isMobile ? 1.055 : 1.075,
+            x: isMobile ? 0 : direction * -18,
+            rotationY: isMobile ? 0 : direction * -2.2,
+          }, {
+            autoAlpha: 1,
+            scale: 1,
+            x: 0,
+            rotationY: 0,
+            duration: isMobile ? 0.34 : 0.44,
+            ease: 'power3.out',
+            overwrite: true,
+          });
         };
-        ScrollTrigger.create({
-          trigger: chapter,
-          start: 'top 30%',
-          end: 'bottom 35%',
-          onEnter: activate,
-          onEnterBack: activate,
-        });
-      });
 
-      const metricNodes = gsap.utils.toArray('.metric__number[data-count]');
-      metricNodes.forEach((node) => {
-        const target = Number(node.dataset.count);
-        const precision = Number(node.dataset.precision || 0);
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: target,
-          duration: 1.25,
-          ease: 'power2.out',
-          onUpdate: () => { node.textContent = numberLabel(counter.value, precision); },
-          scrollTrigger: { trigger: node, start: 'top 85%', once: true },
-        });
-      });
+        const activateChapter = (chapter) => {
+          const index = chapters.indexOf(chapter);
+          setStage(chapter.dataset.stageKey, chapter.dataset.storyLabel, chapter.dataset.storyAlt, index);
+        };
 
-      if (desktop) {
-        const revealImage = document.querySelector('.vehicle-reveal__image');
-        if (revealImage) {
-          gsap.to(revealImage, {
-            '--story-scale': 1.12,
-            '--story-rotate-y': '0deg',
-            ease: 'none',
-            scrollTrigger: { trigger: '#vehicle-reveal', start: 'top bottom', end: 'bottom top', scrub: 0.65 },
+        chapters.forEach((chapter) => {
+          ScrollTrigger.create({
+            trigger: chapter,
+            start: isMobile ? 'top 58%' : 'top 55%',
+            end: isMobile ? 'bottom 42%' : 'bottom 45%',
+            onEnter: () => activateChapter(chapter),
+            onEnterBack: () => activateChapter(chapter),
+          });
+
+          const revealTargets = chapter.querySelectorAll('.eyebrow, .vehicle-story__heading, .body-copy, .vehicle-story__quote, .vehicle-story__feature-list, .vehicle-story__note, .vehicle-story__view-controls, .vehicle-story__chapter-inner > .button');
+          if (revealTargets.length) {
+            gsap.fromTo(revealTargets, { y: isMobile ? 14 : 20, autoAlpha: 0 }, {
+              y: 0,
+              autoAlpha: 1,
+              duration: isMobile ? 0.34 : 0.42,
+              stagger: 0.045,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: chapter, start: 'top 78%', once: true },
+            });
+          }
+        });
+
+        const engineeringChapter = document.querySelector('#engineering');
+        if (engineeringChapter) {
+          const setEngineeringFrame = (key) => {
+            const frame = images.find((image) => image.dataset.storyImage === key);
+            if (frame) setStage(key, frame.dataset.storyLabel, frame.dataset.storyAlt, chapters.indexOf(engineeringChapter));
+          };
+          ScrollTrigger.create({
+            trigger: engineeringChapter,
+            start: 'top 72%',
+            end: 'bottom 28%',
+            onEnter: () => setEngineeringFrame('engineering'),
+            onEnterBack: () => setEngineeringFrame('engineering-exploded'),
+            onUpdate: (self) => {
+              if (!self.isActive) return;
+              const exploded = self.progress >= 0.52;
+              setEngineeringFrame(exploded ? 'engineering-exploded' : 'engineering');
+            },
+            onLeave: () => { if (stage.dataset.active.startsWith('engineering')) setEngineeringFrame('engineering-exploded'); },
+            onLeaveBack: () => { if (stage.dataset.active.startsWith('engineering')) setEngineeringFrame('engineering'); },
           });
         }
+
+        choiceButtons.forEach((button) => {
+          const onChoice = () => {
+            const chosen = images.find((image) => image.dataset.storyImage === button.dataset.stageChoice);
+            const index = chapters.findIndex((chapter) => chapter.dataset.stageKey === button.dataset.stageChoice);
+            if (chosen) setStage(button.dataset.stageChoice, chosen.dataset.storyLabel, chosen.dataset.storyAlt, index);
+          };
+          button.addEventListener('click', onChoice);
+          choiceListeners.push([button, onChoice]);
+        });
+
+        gsap.utils.toArray('[data-performance-beat]').forEach((beat) => {
+          gsap.fromTo(beat, { y: isMobile ? 16 : 22, autoAlpha: 0 }, {
+            y: 0,
+            autoAlpha: 1,
+            duration: isMobile ? 0.32 : 0.4,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: beat, start: 'top 76%', once: true },
+          });
+        });
+
+        const firstChapter = chapters[0];
+        if (firstChapter) activateChapter(firstChapter);
       }
 
       const onRefresh = () => ScrollTrigger.refresh();
@@ -206,7 +191,7 @@ export function initScrollAnimations() {
 
       return () => {
         window.removeEventListener('load', onRefresh);
-        splits.forEach((split) => split.revert());
+        choiceListeners.forEach(([button, handler]) => button.removeEventListener('click', handler));
       };
     });
 

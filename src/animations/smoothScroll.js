@@ -28,7 +28,7 @@ export function initSmoothScroll() {
     lenis = new Lenis({
       autoRaf: false,
       anchors: true,
-      lerp: 0.1,
+      lerp: 0.15,
       smoothWheel: true,
       wheelMultiplier: 0.9,
       syncTouch: false,

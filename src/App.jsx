@@ -3,13 +3,7 @@ import { initSmoothScroll } from './animations/smoothScroll.js';
 import { initScrollAnimations } from './animations/scrollAnimations.js';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
-import BrandIntro from './components/BrandIntro.jsx';
-import Exterior from './components/Exterior.jsx';
-import Engineering from './components/Engineering.jsx';
-import Performance from './components/Performance.jsx';
-import Technology from './components/Technology.jsx';
-import Interior from './components/Interior.jsx';
-import VehicleReveal from './components/VehicleReveal.jsx';
+import VehicleStory from './components/VehicleStory.jsx';
 import FinalCTA from './components/FinalCTA.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -22,6 +16,7 @@ export default function App() {
       stopScrollAnimations();
       stopSmoothScroll();
     };
+
     const update = () => {
       const available = document.documentElement.scrollHeight - window.innerHeight;
       const progress = available > 0 ? (window.scrollY / available) * 100 : 0;
@@ -30,6 +25,7 @@ export default function App() {
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+
     return () => {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
@@ -45,13 +41,7 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        <BrandIntro />
-        <Exterior />
-        <Engineering />
-        <Performance />
-        <Technology />
-        <Interior />
-        <VehicleReveal />
+        <VehicleStory />
         <FinalCTA />
       </main>
       <Footer />

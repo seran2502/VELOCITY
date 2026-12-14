@@ -17,7 +17,7 @@ export default function Hero() {
         </div>
         <div className="hero__bottom">
           <a className="scroll-cue" href="#brand"><span className="scroll-cue__line" aria-hidden="true" />Scroll to experience</a>
-          <span className="hero__index">01 / 10</span>
+          <span className="hero__index">01 / 08</span>
         </div>
       </div>
     </section>

@@ -2,48 +2,43 @@
 
 ## Design Read
 
-- **Artifact:** responsive, single-page cinematic hypercar campaign website.
-- **Audience:** luxury-performance enthusiasts and prospective experience-booking visitors.
-- **Visual language:** dark automotive editorial campaign, kinetic type, precise red light, immersive scroll sequences.
-- **Mode:** greenfield concept identity and landing-page implementation.
-- **Dial settings:** visual variance 8/10; motion intensity 9/10; information density 4/10; asset dependence 9/10; brand fidelity 8/10.
+- **Artifact:** responsive, single-page cinematic automotive campaign site.
+- **Audience:** performance-car enthusiasts and prospective concept-experience visitors.
+- **Visual language:** warm-dark automotive editorial, oversized typography, sculptural local imagery, and sequential scroll-led reveals.
+- **Mode:** redesign overhaul, preserving the existing information architecture, major section anchors, navigation, contact paths, logo, footer, and legal-dialog behavior.
+- **Dial settings:** visual variance 8/10; motion intensity 8/10; information density 4/10; asset dependence 9/10; brand fidelity 8/10.
 
-## Positioning
+## Before / After Plan
 
-- **Narrative role:** open with impact, move through design/engineering proof, build to a full vehicle reveal, and close with a conversion-focused invitation.
-- **Viewing distance:** desktop-first cinematic composition, scaled for comfortable mobile reading.
-- **Visual temperature:** powerful, restrained, premium, and futuristic.
-- **Capacity:** one visual idea per screen, sparse editorial copy, oversized type, and large product imagery.
+- **Preserve:** local concept imagery, VELOCITY mark, concise editorial voice, contact and footer behavior, anchor IDs, accessible skip/focus behavior, and the concept-spec disclaimer.
+- **Improve:** consolidate the separate section visuals into one shared story stage; make scroll pacing quicker and smoother; ensure desktop and touch layouts remain clear; apply the user-provided color system consistently.
+- **Remove:** the previous red-and-black palette, per-specification visual beats, legacy multi-section animation choreography, and temporary v0 review markup.
+- **Protected contracts:** `#hero`, `#brand`, `#design`, `#engineering`, `#performance`, `#technology`, `#interior`, `#vehicle-reveal`, `#contact`, navigation labels, contact links, footer/legal interactions, and concept-figure qualification.
+- **Highest-risk change:** a persistent sticky visual stage can obstruct story copy at short viewports; verify mobile and tablet at actual viewport sizes and keep the stage responsive.
+- **Fallback:** every chapter and label is rendered as readable HTML; reduced motion keeps the stage static and does not hide its explanatory copy.
 
 ## Approved Design Decisions
 
-- **Design movement:** cinematic automotive editorial with motion-design craft.
-- **Core principles:** sculptural product imagery; deliberate negative space; high contrast; restrained use of red; every scroll scene advances the story.
-- **Color philosophy:** the near-black environment lets the silhouette and materials emerge; warm near-white protects legibility; racing red acts as light, motion cue, and action color rather than a broad fill.
-- **Palette:** background `#08090B`; secondary surface `#111216`; primary text `#F4F4F2`; secondary text `#92949B`; accent `#D71932`; border `#292A30`.
-- **Typography:** DM Sans, using regular supporting lines and strong uppercase display weights. Headlines use tight line-height, fluid `clamp()` sizing, and deliberate tracking. Navigation and eyebrow labels use small uppercase type with expanded letter spacing.
-- **Layout paradigm:** full-bleed scene changes, asymmetric editorial alignments, one sticky desktop image stage for the exterior story, and restrained metric groupings.
-- **Spacing:** 8px base rhythm; fluid section padding with responsive clamp values.
-- **Radius:** section imagery and editorial layouts remain sharp; primary action buttons use a rounded pill silhouette for clearer, friendlier affordance.
-- **Shadows:** minimal; use cinematic light, contrast, and gradient scrims instead of card elevation.
-- **Signature elements:** hairline red light motif; tiny section indices; a custom VELOCITY vector wordmark with a forward-cut V symbol.
-- **Interaction philosophy:** navigation and calls to action stay minimal, discoverable, keyboard reachable, and clearly responsive.
-- **Animation:** Lenis smooths desktop wheel scrolling and updates ScrollTrigger via the GSAP ticker; tablet and mobile keep native touch scrolling. Hero/type entrances use staged reveals; section headings use SplitText masks; copy/features stagger in; existing vehicle images receive restrained clipped reveals and 2.5D scroll drift; four metrics count up. The engineering view scroll-scrubs from the assembled car into an illustrative exploded architecture image, with a matching progress cue and no pinning. The exterior's desktop image stage is CSS-sticky and tracks four detail chapters, returning to normal document flow on smaller screens. There are no extended pinned sections. `prefers-reduced-motion` disables inertia, animated reveals, counters, and parallax while preserving a static exploded engineering view.
-- **Brand essence:** a fictional electric hypercar concept for drivers seeking uncompromising performance; **precise, daring, engineered**.
-- **Brand voice:** concise, assertive, no generic filler. Example lines: “THE FUTURE DOESN’T WAIT.” / “POWER IS NOTHING WITHOUT PRECISION.”
-- **Wordmark/logo:** original concept mark created for this fictional brand as vector and raster assets, subject to replacement if official brand files are provided.
-- **Signature brand color:** `#D71932` racing red.
+- **Narrative:** the hero establishes the point of view, followed by seven linked beats—brand, design, engineering, performance, technology, interior, and full reveal—then contact.
+- **Reference pacing:** the user-selected Mathiverse reference informed the use of individual scroll beats, visual pauses, and staged reveals. VELOCITY keeps its own content, art, layout, and identity.
+- **Color palette:** primary umber `#241705`; deep-green surface `#0C342C`; supporting green `#076653`; ivory text `#FFFDEE`; mint secondary text `#E2FBCE`; lime accent `#E3EF26`; burnt-orange accent `#BC430D`. The palette uses the four supplied color-pair relationships. Ivory on umber is 17.12:1, ivory on deep green is 13.31:1, and umber on lime is 13.87:1.
+- **Typography:** DM Sans; fluid, tightly tracked uppercase display headings and readable body copy.
+- **Layout:** large cinematic hero; desktop two-column story with a CSS-sticky shared stage; single-column stage-first layout at narrower widths; rounded pill actions; uncluttered footer.
+- **Motion:** Lenis smooths desktop wheel input only; mobile touch scrolling remains native. GSAP/ScrollTrigger switches the shared stage among locally bundled still images using opacity plus restrained scale, x-offset, and Y rotation. These transforms provide a 2.5D effect; there is no live 3D model. Performance specifications appear sequentially as text against one performance scene. The engineering scene crossfades from the assembled car to an illustrative exploded-view concept image as scroll progresses and reverses on scroll-up. Short reveals favor opacity/transform and complete within a few tenths of a second; the motion system targets fluid browser output but cannot guarantee a device-independent frame rate.
+- **Reduced motion:** disables GSAP scroll choreography and Lenis inertia; all story copy remains in the document and the shared stage holds its opening image. The stage returns to normal document flow.
+- **Brand voice:** concise, assertive, precise, daring, engineered. The brand and vehicle remain fictional concepts.
 
 ## Implementation Architecture
 
-- React + Vite + JavaScript with GSAP, ScrollTrigger, SplitText, and Lenis.
-- One route, semantic section IDs, and a responsive navigation with anchor links.
-- Components grouped by requested sections in `src/components/`; shared smooth-scroll and scroll-animation lifecycle in `src/animations/`.
-- Public, browser-safe images are bundled as WebP in `public/assets/images/` and referenced through `src/assets/media.js`.
-- Performance values are explicitly identified as concept specifications; no backend or database is required.
-- `public/manus-routes.json` lists the homepage route.
-- Vite dev server listens on the project-configured port 3000. Static Vite build output is `dist/`; `vercel.json` provides SPA routing.
+- React 19 + Vite + JavaScript with GSAP/ScrollTrigger and Lenis.
+- One route, semantic chapter IDs, responsive navigation, a skip link, and keyboard-visible focus.
+- `src/components/VehicleStory.jsx` owns the single shared image stage and seven story chapters; chapter data attributes connect stage images, labels, and alt descriptions.
+- `src/animations/scrollAnimations.js` handles the hero entrance, stage transitions, sequential performance reveals, engineering normal/exploded progress, and lifecycle cleanup.
+- `src/animations/smoothScroll.js` enables Lenis for reduced-motion-safe desktop wheel input; touch scrolling remains native.
+- Public-safe vehicle imagery is bundled as WebP in `public/assets/images/` and referenced through `src/assets/media.js`.
+- Performance figures remain labeled as illustrative concept specifications. No backend or database is required.
+- `public/manus-routes.json` lists the homepage route. Vite builds static output to `dist/`; `vercel.json` supplies SPA fallback routing.
 
 ## Brand Assets
 
-See `brand-spec.md` for the concept mark and local image inventory. All vehicle artwork is original generated concept imagery; no third-party stock image is used as page artwork.
+See `brand-spec.md` for the concept mark and local imagery inventory. All vehicle artwork is generated concept imagery, not a production vehicle or third-party stock.
